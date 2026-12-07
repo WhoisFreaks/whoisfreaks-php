@@ -1227,40 +1227,50 @@ class WHOISApi
     /**
      * Operation whoisReverse
      *
-     * Reverse WHOIS lookup by keyword
+     * Reverse WHOIS lookup by keyword, email, owner or company
      *
-     * @param  string $keyword Keyword to search across WHOIS records (required)
+     * @param  string|null $keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param  int|null $page Page number (optional)
      * @param  string|null $format format (optional)
+     * @param  string|null $email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param  string|null $owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to 'default')
+     * @param  bool|null $exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverse'] to see the possible values for this operation
      *
      * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WhoisFreaks\Model\ReverseWhoisResponse
      */
-    public function whoisReverse($keyword, $page = null, $format = null, string $contentType = self::contentTypes['whoisReverse'][0])
+    public function whoisReverse($keyword = null, $page = null, $format = null, $email = null, $owner = null, $company = null, $mode = 'default', $exact = false, string $contentType = self::contentTypes['whoisReverse'][0])
     {
-        list($response) = $this->whoisReverseWithHttpInfo($keyword, $page, $format, $contentType);
+        list($response) = $this->whoisReverseWithHttpInfo($keyword, $page, $format, $email, $owner, $company, $mode, $exact, $contentType);
         return $response;
     }
 
     /**
      * Operation whoisReverseWithHttpInfo
      *
-     * Reverse WHOIS lookup by keyword
+     * Reverse WHOIS lookup by keyword, email, owner or company
      *
-     * @param  string $keyword Keyword to search across WHOIS records (required)
+     * @param  string|null $keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param  int|null $page Page number (optional)
      * @param  string|null $format (optional)
+     * @param  string|null $email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param  string|null $owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to 'default')
+     * @param  bool|null $exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverse'] to see the possible values for this operation
      *
      * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WhoisFreaks\Model\ReverseWhoisResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function whoisReverseWithHttpInfo($keyword, $page = null, $format = null, string $contentType = self::contentTypes['whoisReverse'][0])
+    public function whoisReverseWithHttpInfo($keyword = null, $page = null, $format = null, $email = null, $owner = null, $company = null, $mode = 'default', $exact = false, string $contentType = self::contentTypes['whoisReverse'][0])
     {
-        $request = $this->whoisReverseRequest($keyword, $page, $format, $contentType);
+        $request = $this->whoisReverseRequest($keyword, $page, $format, $email, $owner, $company, $mode, $exact, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1374,19 +1384,24 @@ class WHOISApi
     /**
      * Operation whoisReverseAsync
      *
-     * Reverse WHOIS lookup by keyword
+     * Reverse WHOIS lookup by keyword, email, owner or company
      *
-     * @param  string $keyword Keyword to search across WHOIS records (required)
+     * @param  string|null $keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param  int|null $page Page number (optional)
      * @param  string|null $format (optional)
+     * @param  string|null $email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param  string|null $owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to 'default')
+     * @param  bool|null $exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function whoisReverseAsync($keyword, $page = null, $format = null, string $contentType = self::contentTypes['whoisReverse'][0])
+    public function whoisReverseAsync($keyword = null, $page = null, $format = null, $email = null, $owner = null, $company = null, $mode = 'default', $exact = false, string $contentType = self::contentTypes['whoisReverse'][0])
     {
-        return $this->whoisReverseAsyncWithHttpInfo($keyword, $page, $format, $contentType)
+        return $this->whoisReverseAsyncWithHttpInfo($keyword, $page, $format, $email, $owner, $company, $mode, $exact, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1397,20 +1412,25 @@ class WHOISApi
     /**
      * Operation whoisReverseAsyncWithHttpInfo
      *
-     * Reverse WHOIS lookup by keyword
+     * Reverse WHOIS lookup by keyword, email, owner or company
      *
-     * @param  string $keyword Keyword to search across WHOIS records (required)
+     * @param  string|null $keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param  int|null $page Page number (optional)
      * @param  string|null $format (optional)
+     * @param  string|null $email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param  string|null $owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to 'default')
+     * @param  bool|null $exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function whoisReverseAsyncWithHttpInfo($keyword, $page = null, $format = null, string $contentType = self::contentTypes['whoisReverse'][0])
+    public function whoisReverseAsyncWithHttpInfo($keyword = null, $page = null, $format = null, $email = null, $owner = null, $company = null, $mode = 'default', $exact = false, string $contentType = self::contentTypes['whoisReverse'][0])
     {
         $returnType = '\WhoisFreaks\Model\ReverseWhoisResponse';
-        $request = $this->whoisReverseRequest($keyword, $page, $format, $contentType);
+        $request = $this->whoisReverseRequest($keyword, $page, $format, $email, $owner, $company, $mode, $exact, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1451,23 +1471,27 @@ class WHOISApi
     /**
      * Create request for operation 'whoisReverse'
      *
-     * @param  string $keyword Keyword to search across WHOIS records (required)
+     * @param  string|null $keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param  int|null $page Page number (optional)
      * @param  string|null $format (optional)
+     * @param  string|null $email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param  string|null $owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to 'default')
+     * @param  bool|null $exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function whoisReverseRequest($keyword, $page = null, $format = null, string $contentType = self::contentTypes['whoisReverse'][0])
+    public function whoisReverseRequest($keyword = null, $page = null, $format = null, $email = null, $owner = null, $company = null, $mode = 'default', $exact = false, string $contentType = self::contentTypes['whoisReverse'][0])
     {
 
-        // verify the required parameter 'keyword' is set
-        if ($keyword === null || (is_array($keyword) && count($keyword) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $keyword when calling whoisReverse'
-            );
-        }
+
+
+
+
+
 
 
 
@@ -1486,7 +1510,7 @@ class WHOISApi
             'string', // openApiType
             'form', // style
             true, // explode
-            true // required
+            false // required
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
@@ -1502,6 +1526,51 @@ class WHOISApi
             $format,
             'format', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $email,
+            'email', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $owner,
+            'owner', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $company,
+            'company', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mode,
+            'mode', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $exact,
+            'exact', // param base name
+            'boolean', // openApiType
             'form', // style
             true, // explode
             false // required

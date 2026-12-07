@@ -37,8 +37,8 @@ $apiInstance = new WhoisFreaks\Api\SubdomainsApi(
     $config
 );
 $domain = whoisfreaks.com; // string
-$after = 2026-01-01; // \DateTime
-$before = 2026-10-01; // \DateTime
+$after = new \DateTime('2026-01-01'); // \DateTime
+$before = new \DateTime('2026-10-01'); // \DateTime
 $status = 'status_example'; // string
 $page = 1; // int
 $format = 'json'; // string

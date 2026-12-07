@@ -78,10 +78,22 @@ class DNSApi
         'dnsHistorical' => [
             'application/json',
         ],
+        'dnsHistoricalV22' => [
+            'application/json',
+        ],
+        'dnsHistoricalV23' => [
+            'application/json',
+        ],
         'dnsLive' => [
             'application/json',
         ],
         'dnsReverse' => [
+            'application/json',
+        ],
+        'dnsReverseV22' => [
+            'application/json',
+        ],
+        'dnsReverseV23' => [
             'application/json',
         ],
     ];
@@ -850,6 +862,835 @@ class DNSApi
     }
 
     /**
+     * Operation dnsHistoricalV22
+     *
+     * Historical DNS Lookup (v2.2)
+     *
+     * @param  string $domainName Domain to look up. (required)
+     * @param  string $type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsHistoricalV22'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WhoisFreaks\Model\HistoricalDnsResponseV22|\WhoisFreaks\Model\ErrorResponse
+     */
+    public function dnsHistoricalV22($domainName, $type, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsHistoricalV22'][0])
+    {
+        list($response) = $this->dnsHistoricalV22WithHttpInfo($domainName, $type, $page, $sort, $sortBy, $format, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation dnsHistoricalV22WithHttpInfo
+     *
+     * Historical DNS Lookup (v2.2)
+     *
+     * @param  string $domainName Domain to look up. (required)
+     * @param  string $type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsHistoricalV22'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WhoisFreaks\Model\HistoricalDnsResponseV22|\WhoisFreaks\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function dnsHistoricalV22WithHttpInfo($domainName, $type, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsHistoricalV22'][0])
+    {
+        $request = $this->dnsHistoricalV22Request($domainName, $type, $page, $sort, $sortBy, $format, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WhoisFreaks\Model\HistoricalDnsResponseV22' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\HistoricalDnsResponseV22' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\HistoricalDnsResponseV22', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WhoisFreaks\Model\HistoricalDnsResponseV22';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\HistoricalDnsResponseV22',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation dnsHistoricalV22Async
+     *
+     * Historical DNS Lookup (v2.2)
+     *
+     * @param  string $domainName Domain to look up. (required)
+     * @param  string $type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsHistoricalV22'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function dnsHistoricalV22Async($domainName, $type, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsHistoricalV22'][0])
+    {
+        return $this->dnsHistoricalV22AsyncWithHttpInfo($domainName, $type, $page, $sort, $sortBy, $format, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation dnsHistoricalV22AsyncWithHttpInfo
+     *
+     * Historical DNS Lookup (v2.2)
+     *
+     * @param  string $domainName Domain to look up. (required)
+     * @param  string $type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsHistoricalV22'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function dnsHistoricalV22AsyncWithHttpInfo($domainName, $type, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsHistoricalV22'][0])
+    {
+        $returnType = '\WhoisFreaks\Model\HistoricalDnsResponseV22';
+        $request = $this->dnsHistoricalV22Request($domainName, $type, $page, $sort, $sortBy, $format, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'dnsHistoricalV22'
+     *
+     * @param  string $domainName Domain to look up. (required)
+     * @param  string $type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsHistoricalV22'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function dnsHistoricalV22Request($domainName, $type, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsHistoricalV22'][0])
+    {
+
+        // verify the required parameter 'domainName' is set
+        if ($domainName === null || (is_array($domainName) && count($domainName) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domainName when calling dnsHistoricalV22'
+            );
+        }
+
+        // verify the required parameter 'type' is set
+        if ($type === null || (is_array($type) && count($type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $type when calling dnsHistoricalV22'
+            );
+        }
+
+
+
+
+
+
+        $resourcePath = '/v2.2/dns/historical';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domainName,
+            'domainName', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $type,
+            'type', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortBy,
+            'sortBy', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $format,
+            'format', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('apiKey');
+        if ($apiKey !== null) {
+            $queryParams['apiKey'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation dnsHistoricalV23
+     *
+     * Historical DNS Lookup (v2.3)
+     *
+     * @param  string $domainName Domain to look up. (required)
+     * @param  string $type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsHistoricalV23'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WhoisFreaks\Model\HistoricalDnsResponseV22|\WhoisFreaks\Model\ErrorResponse|\WhoisFreaks\Model\ErrorResponse
+     */
+    public function dnsHistoricalV23($domainName, $type, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsHistoricalV23'][0])
+    {
+        list($response) = $this->dnsHistoricalV23WithHttpInfo($domainName, $type, $page, $sort, $sortBy, $format, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation dnsHistoricalV23WithHttpInfo
+     *
+     * Historical DNS Lookup (v2.3)
+     *
+     * @param  string $domainName Domain to look up. (required)
+     * @param  string $type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsHistoricalV23'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WhoisFreaks\Model\HistoricalDnsResponseV22|\WhoisFreaks\Model\ErrorResponse|\WhoisFreaks\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function dnsHistoricalV23WithHttpInfo($domainName, $type, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsHistoricalV23'][0])
+    {
+        $request = $this->dnsHistoricalV23Request($domainName, $type, $page, $sort, $sortBy, $format, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WhoisFreaks\Model\HistoricalDnsResponseV22' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\HistoricalDnsResponseV22' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\HistoricalDnsResponseV22', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 408:
+                    if ('\WhoisFreaks\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WhoisFreaks\Model\HistoricalDnsResponseV22';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\HistoricalDnsResponseV22',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 408:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation dnsHistoricalV23Async
+     *
+     * Historical DNS Lookup (v2.3)
+     *
+     * @param  string $domainName Domain to look up. (required)
+     * @param  string $type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsHistoricalV23'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function dnsHistoricalV23Async($domainName, $type, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsHistoricalV23'][0])
+    {
+        return $this->dnsHistoricalV23AsyncWithHttpInfo($domainName, $type, $page, $sort, $sortBy, $format, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation dnsHistoricalV23AsyncWithHttpInfo
+     *
+     * Historical DNS Lookup (v2.3)
+     *
+     * @param  string $domainName Domain to look up. (required)
+     * @param  string $type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsHistoricalV23'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function dnsHistoricalV23AsyncWithHttpInfo($domainName, $type, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsHistoricalV23'][0])
+    {
+        $returnType = '\WhoisFreaks\Model\HistoricalDnsResponseV22';
+        $request = $this->dnsHistoricalV23Request($domainName, $type, $page, $sort, $sortBy, $format, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'dnsHistoricalV23'
+     *
+     * @param  string $domainName Domain to look up. (required)
+     * @param  string $type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsHistoricalV23'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function dnsHistoricalV23Request($domainName, $type, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsHistoricalV23'][0])
+    {
+
+        // verify the required parameter 'domainName' is set
+        if ($domainName === null || (is_array($domainName) && count($domainName) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domainName when calling dnsHistoricalV23'
+            );
+        }
+
+        // verify the required parameter 'type' is set
+        if ($type === null || (is_array($type) && count($type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $type when calling dnsHistoricalV23'
+            );
+        }
+
+
+
+
+
+
+        $resourcePath = '/v2.3/dns/historical';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domainName,
+            'domainName', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $type,
+            'type', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortBy,
+            'sortBy', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $format,
+            'format', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('apiKey');
+        if ($apiKey !== null) {
+            $queryParams['apiKey'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation dnsLive
      *
      * Live DNS Lookup
@@ -1285,18 +2126,19 @@ class DNSApi
      *
      * @param  string $value IP, CIDR, or record value (required)
      * @param  string $type type (required)
-     * @param  bool|null $exact exact (optional, default to true)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param  int|null $page page (optional, default to 1)
      * @param  string|null $format format (optional, default to 'json')
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverse'] to see the possible values for this operation
      *
      * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \WhoisFreaks\Model\ReverseDnsResponse|\WhoisFreaks\Model\ErrorResponse
      */
-    public function dnsReverse($value, $type, $exact = true, $page = 1, $format = 'json', string $contentType = self::contentTypes['dnsReverse'][0])
+    public function dnsReverse($value, $type, $exact = false, $page = 1, $format = 'json', $sort = null, string $contentType = self::contentTypes['dnsReverse'][0])
     {
-        list($response) = $this->dnsReverseWithHttpInfo($value, $type, $exact, $page, $format, $contentType);
+        list($response) = $this->dnsReverseWithHttpInfo($value, $type, $exact, $page, $format, $sort, $contentType);
         return $response;
     }
 
@@ -1307,18 +2149,19 @@ class DNSApi
      *
      * @param  string $value IP, CIDR, or record value (required)
      * @param  string $type (required)
-     * @param  bool|null $exact (optional, default to true)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param  int|null $page (optional, default to 1)
      * @param  string|null $format (optional, default to 'json')
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverse'] to see the possible values for this operation
      *
      * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \WhoisFreaks\Model\ReverseDnsResponse|\WhoisFreaks\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function dnsReverseWithHttpInfo($value, $type, $exact = true, $page = 1, $format = 'json', string $contentType = self::contentTypes['dnsReverse'][0])
+    public function dnsReverseWithHttpInfo($value, $type, $exact = false, $page = 1, $format = 'json', $sort = null, string $contentType = self::contentTypes['dnsReverse'][0])
     {
-        $request = $this->dnsReverseRequest($value, $type, $exact, $page, $format, $contentType);
+        $request = $this->dnsReverseRequest($value, $type, $exact, $page, $format, $sort, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1438,17 +2281,18 @@ class DNSApi
      *
      * @param  string $value IP, CIDR, or record value (required)
      * @param  string $type (required)
-     * @param  bool|null $exact (optional, default to true)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param  int|null $page (optional, default to 1)
      * @param  string|null $format (optional, default to 'json')
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function dnsReverseAsync($value, $type, $exact = true, $page = 1, $format = 'json', string $contentType = self::contentTypes['dnsReverse'][0])
+    public function dnsReverseAsync($value, $type, $exact = false, $page = 1, $format = 'json', $sort = null, string $contentType = self::contentTypes['dnsReverse'][0])
     {
-        return $this->dnsReverseAsyncWithHttpInfo($value, $type, $exact, $page, $format, $contentType)
+        return $this->dnsReverseAsyncWithHttpInfo($value, $type, $exact, $page, $format, $sort, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1463,18 +2307,19 @@ class DNSApi
      *
      * @param  string $value IP, CIDR, or record value (required)
      * @param  string $type (required)
-     * @param  bool|null $exact (optional, default to true)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param  int|null $page (optional, default to 1)
      * @param  string|null $format (optional, default to 'json')
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function dnsReverseAsyncWithHttpInfo($value, $type, $exact = true, $page = 1, $format = 'json', string $contentType = self::contentTypes['dnsReverse'][0])
+    public function dnsReverseAsyncWithHttpInfo($value, $type, $exact = false, $page = 1, $format = 'json', $sort = null, string $contentType = self::contentTypes['dnsReverse'][0])
     {
         $returnType = '\WhoisFreaks\Model\ReverseDnsResponse';
-        $request = $this->dnsReverseRequest($value, $type, $exact, $page, $format, $contentType);
+        $request = $this->dnsReverseRequest($value, $type, $exact, $page, $format, $sort, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1517,15 +2362,16 @@ class DNSApi
      *
      * @param  string $value IP, CIDR, or record value (required)
      * @param  string $type (required)
-     * @param  bool|null $exact (optional, default to true)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param  int|null $page (optional, default to 1)
      * @param  string|null $format (optional, default to 'json')
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function dnsReverseRequest($value, $type, $exact = true, $page = 1, $format = 'json', string $contentType = self::contentTypes['dnsReverse'][0])
+    public function dnsReverseRequest($value, $type, $exact = false, $page = 1, $format = 'json', $sort = null, string $contentType = self::contentTypes['dnsReverse'][0])
     {
 
         // verify the required parameter 'value' is set
@@ -1541,6 +2387,7 @@ class DNSApi
                 'Missing the required parameter $type when calling dnsReverse'
             );
         }
+
 
 
 
@@ -1585,6 +2432,874 @@ class DNSApi
             $page,
             'page', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $format,
+            'format', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('apiKey');
+        if ($apiKey !== null) {
+            $queryParams['apiKey'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation dnsReverseV22
+     *
+     * Reverse DNS Lookup (v2.2)
+     *
+     * @param  string $value IP, CIDR, or record value (required)
+     * @param  string $type DNS record type to search by. (required)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverseV22'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WhoisFreaks\Model\ReverseDnsResponseV22|\WhoisFreaks\Model\ErrorResponse
+     */
+    public function dnsReverseV22($value, $type, $exact = false, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsReverseV22'][0])
+    {
+        list($response) = $this->dnsReverseV22WithHttpInfo($value, $type, $exact, $page, $sort, $sortBy, $format, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation dnsReverseV22WithHttpInfo
+     *
+     * Reverse DNS Lookup (v2.2)
+     *
+     * @param  string $value IP, CIDR, or record value (required)
+     * @param  string $type DNS record type to search by. (required)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverseV22'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WhoisFreaks\Model\ReverseDnsResponseV22|\WhoisFreaks\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function dnsReverseV22WithHttpInfo($value, $type, $exact = false, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsReverseV22'][0])
+    {
+        $request = $this->dnsReverseV22Request($value, $type, $exact, $page, $sort, $sortBy, $format, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WhoisFreaks\Model\ReverseDnsResponseV22' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\ReverseDnsResponseV22' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\ReverseDnsResponseV22', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WhoisFreaks\Model\ReverseDnsResponseV22';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\ReverseDnsResponseV22',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation dnsReverseV22Async
+     *
+     * Reverse DNS Lookup (v2.2)
+     *
+     * @param  string $value IP, CIDR, or record value (required)
+     * @param  string $type DNS record type to search by. (required)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverseV22'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function dnsReverseV22Async($value, $type, $exact = false, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsReverseV22'][0])
+    {
+        return $this->dnsReverseV22AsyncWithHttpInfo($value, $type, $exact, $page, $sort, $sortBy, $format, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation dnsReverseV22AsyncWithHttpInfo
+     *
+     * Reverse DNS Lookup (v2.2)
+     *
+     * @param  string $value IP, CIDR, or record value (required)
+     * @param  string $type DNS record type to search by. (required)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverseV22'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function dnsReverseV22AsyncWithHttpInfo($value, $type, $exact = false, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsReverseV22'][0])
+    {
+        $returnType = '\WhoisFreaks\Model\ReverseDnsResponseV22';
+        $request = $this->dnsReverseV22Request($value, $type, $exact, $page, $sort, $sortBy, $format, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'dnsReverseV22'
+     *
+     * @param  string $value IP, CIDR, or record value (required)
+     * @param  string $type DNS record type to search by. (required)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverseV22'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function dnsReverseV22Request($value, $type, $exact = false, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsReverseV22'][0])
+    {
+
+        // verify the required parameter 'value' is set
+        if ($value === null || (is_array($value) && count($value) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $value when calling dnsReverseV22'
+            );
+        }
+
+        // verify the required parameter 'type' is set
+        if ($type === null || (is_array($type) && count($type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $type when calling dnsReverseV22'
+            );
+        }
+
+
+
+
+
+
+
+        $resourcePath = '/v2.2/dns/reverse';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $value,
+            'value', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $type,
+            'type', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $exact,
+            'exact', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortBy,
+            'sortBy', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $format,
+            'format', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('apiKey');
+        if ($apiKey !== null) {
+            $queryParams['apiKey'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation dnsReverseV23
+     *
+     * Reverse DNS Lookup (v2.3)
+     *
+     * @param  string $value IP, CIDR, or record value (required)
+     * @param  string $type DNS record type to search by. (required)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverseV23'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WhoisFreaks\Model\ReverseDnsResponseV23|\WhoisFreaks\Model\ErrorResponse|\WhoisFreaks\Model\ErrorResponse
+     */
+    public function dnsReverseV23($value, $type, $exact = false, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsReverseV23'][0])
+    {
+        list($response) = $this->dnsReverseV23WithHttpInfo($value, $type, $exact, $page, $sort, $sortBy, $format, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation dnsReverseV23WithHttpInfo
+     *
+     * Reverse DNS Lookup (v2.3)
+     *
+     * @param  string $value IP, CIDR, or record value (required)
+     * @param  string $type DNS record type to search by. (required)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverseV23'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WhoisFreaks\Model\ReverseDnsResponseV23|\WhoisFreaks\Model\ErrorResponse|\WhoisFreaks\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function dnsReverseV23WithHttpInfo($value, $type, $exact = false, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsReverseV23'][0])
+    {
+        $request = $this->dnsReverseV23Request($value, $type, $exact, $page, $sort, $sortBy, $format, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WhoisFreaks\Model\ReverseDnsResponseV23' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\ReverseDnsResponseV23' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\ReverseDnsResponseV23', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 408:
+                    if ('\WhoisFreaks\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WhoisFreaks\Model\ReverseDnsResponseV23';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\ReverseDnsResponseV23',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 408:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation dnsReverseV23Async
+     *
+     * Reverse DNS Lookup (v2.3)
+     *
+     * @param  string $value IP, CIDR, or record value (required)
+     * @param  string $type DNS record type to search by. (required)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverseV23'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function dnsReverseV23Async($value, $type, $exact = false, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsReverseV23'][0])
+    {
+        return $this->dnsReverseV23AsyncWithHttpInfo($value, $type, $exact, $page, $sort, $sortBy, $format, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation dnsReverseV23AsyncWithHttpInfo
+     *
+     * Reverse DNS Lookup (v2.3)
+     *
+     * @param  string $value IP, CIDR, or record value (required)
+     * @param  string $type DNS record type to search by. (required)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverseV23'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function dnsReverseV23AsyncWithHttpInfo($value, $type, $exact = false, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsReverseV23'][0])
+    {
+        $returnType = '\WhoisFreaks\Model\ReverseDnsResponseV23';
+        $request = $this->dnsReverseV23Request($value, $type, $exact, $page, $sort, $sortBy, $format, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'dnsReverseV23'
+     *
+     * @param  string $value IP, CIDR, or record value (required)
+     * @param  string $type DNS record type to search by. (required)
+     * @param  bool|null $exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param  int|null $page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param  string|null $sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param  string|null $sortBy Field to sort on. Only applies when sort is given. (optional, default to 'lastSeen')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dnsReverseV23'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function dnsReverseV23Request($value, $type, $exact = false, $page = 1, $sort = null, $sortBy = 'lastSeen', $format = 'json', string $contentType = self::contentTypes['dnsReverseV23'][0])
+    {
+
+        // verify the required parameter 'value' is set
+        if ($value === null || (is_array($value) && count($value) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $value when calling dnsReverseV23'
+            );
+        }
+
+        // verify the required parameter 'type' is set
+        if ($type === null || (is_array($type) && count($type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $type when calling dnsReverseV23'
+            );
+        }
+
+
+
+
+
+
+
+        $resourcePath = '/v2.3/dns/reverse';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $value,
+            'value', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $type,
+            'type', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $exact,
+            'exact', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortBy,
+            'sortBy', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required

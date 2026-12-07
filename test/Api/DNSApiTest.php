@@ -97,6 +97,30 @@ class DNSApiTest extends TestCase
     }
 
     /**
+     * Test case for dnsHistoricalV22
+     *
+     * Historical DNS Lookup (v2.2).
+     *
+     */
+    public function testDnsHistoricalV22()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for dnsHistoricalV23
+     *
+     * Historical DNS Lookup (v2.3).
+     *
+     */
+    public function testDnsHistoricalV23()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for dnsLive
      *
      * Live DNS Lookup.
@@ -115,6 +139,30 @@ class DNSApiTest extends TestCase
      *
      */
     public function testDnsReverse()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for dnsReverseV22
+     *
+     * Reverse DNS Lookup (v2.2).
+     *
+     */
+    public function testDnsReverseV22()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for dnsReverseV23
+     *
+     * Reverse DNS Lookup (v2.3).
+     *
+     */
+    public function testDnsReverseV23()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

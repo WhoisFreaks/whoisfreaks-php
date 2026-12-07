@@ -244,6 +244,10 @@ class ObjectSerializer
             return ["{$paramName}" => $value->format(self::$dateTimeFormat)];
         }
 
+        if ($value instanceof \DateTimeInterface) {
+            return ["{$paramName}" => $value->format('Y-m-d')];
+        }
+
         $query = [];
         $value = (in_array($openApiType, ['object', 'array'], true)) ? (array)$value : $value;
 

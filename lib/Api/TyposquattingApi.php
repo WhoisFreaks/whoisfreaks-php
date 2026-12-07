@@ -72,6 +72,9 @@ class TyposquattingApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'subdomainTyposquatting' => [
+            'application/json',
+        ],
         'typosquatting' => [
             'application/json',
         ],
@@ -121,6 +124,517 @@ class TyposquattingApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation subdomainTyposquatting
+     *
+     * Subdomain Typosquatting Lookup
+     *
+     * @param  string|null $keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+     * @param  string|null $pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+     * @param  string|null $pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+     * @param  int|null $fetchSize Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subdomainTyposquatting'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WhoisFreaks\Model\TyposquatSubdomainsResponse|\WhoisFreaks\Model\ErrorResponse|\WhoisFreaks\Model\ErrorResponse|\WhoisFreaks\Model\ErrorResponse|\WhoisFreaks\Model\ErrorResponse
+     */
+    public function subdomainTyposquatting($keyword = null, $pattern = null, $pageToken = null, $fetchSize = 100, string $contentType = self::contentTypes['subdomainTyposquatting'][0])
+    {
+        list($response) = $this->subdomainTyposquattingWithHttpInfo($keyword, $pattern, $pageToken, $fetchSize, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation subdomainTyposquattingWithHttpInfo
+     *
+     * Subdomain Typosquatting Lookup
+     *
+     * @param  string|null $keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+     * @param  string|null $pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+     * @param  string|null $pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+     * @param  int|null $fetchSize Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subdomainTyposquatting'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WhoisFreaks\Model\TyposquatSubdomainsResponse|\WhoisFreaks\Model\ErrorResponse|\WhoisFreaks\Model\ErrorResponse|\WhoisFreaks\Model\ErrorResponse|\WhoisFreaks\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function subdomainTyposquattingWithHttpInfo($keyword = null, $pattern = null, $pageToken = null, $fetchSize = 100, string $contentType = self::contentTypes['subdomainTyposquatting'][0])
+    {
+        $request = $this->subdomainTyposquattingRequest($keyword, $pattern, $pageToken, $fetchSize, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WhoisFreaks\Model\TyposquatSubdomainsResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\TyposquatSubdomainsResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\TyposquatSubdomainsResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\WhoisFreaks\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\WhoisFreaks\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\WhoisFreaks\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\WhoisFreaks\Model\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\ErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WhoisFreaks\Model\TyposquatSubdomainsResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\TyposquatSubdomainsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation subdomainTyposquattingAsync
+     *
+     * Subdomain Typosquatting Lookup
+     *
+     * @param  string|null $keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+     * @param  string|null $pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+     * @param  string|null $pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+     * @param  int|null $fetchSize Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subdomainTyposquatting'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function subdomainTyposquattingAsync($keyword = null, $pattern = null, $pageToken = null, $fetchSize = 100, string $contentType = self::contentTypes['subdomainTyposquatting'][0])
+    {
+        return $this->subdomainTyposquattingAsyncWithHttpInfo($keyword, $pattern, $pageToken, $fetchSize, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation subdomainTyposquattingAsyncWithHttpInfo
+     *
+     * Subdomain Typosquatting Lookup
+     *
+     * @param  string|null $keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+     * @param  string|null $pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+     * @param  string|null $pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+     * @param  int|null $fetchSize Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subdomainTyposquatting'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function subdomainTyposquattingAsyncWithHttpInfo($keyword = null, $pattern = null, $pageToken = null, $fetchSize = 100, string $contentType = self::contentTypes['subdomainTyposquatting'][0])
+    {
+        $returnType = '\WhoisFreaks\Model\TyposquatSubdomainsResponse';
+        $request = $this->subdomainTyposquattingRequest($keyword, $pattern, $pageToken, $fetchSize, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'subdomainTyposquatting'
+     *
+     * @param  string|null $keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+     * @param  string|null $pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+     * @param  string|null $pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+     * @param  int|null $fetchSize Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subdomainTyposquatting'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function subdomainTyposquattingRequest($keyword = null, $pattern = null, $pageToken = null, $fetchSize = 100, string $contentType = self::contentTypes['subdomainTyposquatting'][0])
+    {
+
+        if ($keyword !== null && strlen($keyword) > 63) {
+            throw new \InvalidArgumentException('invalid length for "$keyword" when calling TyposquattingApi.subdomainTyposquatting, must be smaller than or equal to 63.');
+        }
+        if ($keyword !== null && strlen($keyword) < 3) {
+            throw new \InvalidArgumentException('invalid length for "$keyword" when calling TyposquattingApi.subdomainTyposquatting, must be bigger than or equal to 3.');
+        }
+        
+        if ($pattern !== null && strlen($pattern) > 63) {
+            throw new \InvalidArgumentException('invalid length for "$pattern" when calling TyposquattingApi.subdomainTyposquatting, must be smaller than or equal to 63.');
+        }
+        if ($pattern !== null && strlen($pattern) < 5) {
+            throw new \InvalidArgumentException('invalid length for "$pattern" when calling TyposquattingApi.subdomainTyposquatting, must be bigger than or equal to 5.');
+        }
+        
+
+        if ($fetchSize !== null && $fetchSize > 10000) {
+            throw new \InvalidArgumentException('invalid value for "$fetchSize" when calling TyposquattingApi.subdomainTyposquatting, must be smaller than or equal to 10000.');
+        }
+        if ($fetchSize !== null && $fetchSize < 0) {
+            throw new \InvalidArgumentException('invalid value for "$fetchSize" when calling TyposquattingApi.subdomainTyposquatting, must be bigger than or equal to 0.');
+        }
+        
+
+        $resourcePath = '/v3.0/subdomains/typos';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $keyword,
+            'keyword', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $pattern,
+            'pattern', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $pageToken,
+            'pageToken', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $fetchSize,
+            'fetch_size', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('apiKey');
+        if ($apiKey !== null) {
+            $queryParams['apiKey'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**

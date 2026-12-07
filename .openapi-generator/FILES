@@ -15,6 +15,7 @@ docs/Api/DatabasesIPGeolocationApi.md
 docs/Api/DatabasesIPSecurityApi.md
 docs/Api/DatabasesIPWHOISApi.md
 docs/Api/DatabasesNewlyRegisteredApi.md
+docs/Api/DatabasesStreamingApi.md
 docs/Api/DatabasesSubdomainsApi.md
 docs/Api/DatabasesThreatFeedApi.md
 docs/Api/DatabasesWHOISApi.md
@@ -38,6 +39,7 @@ docs/Model/BulkDnsResponse.md
 docs/Model/BulkDomainAvailabilityRequest.md
 docs/Model/BulkDomainAvailabilityResponse.md
 docs/Model/BulkGeolocationRequest.md
+docs/Model/BulkIpReputationV2Request.md
 docs/Model/BulkWhoisItem.md
 docs/Model/BulkWhoisRequest.md
 docs/Model/BulkWhoisResponse.md
@@ -51,6 +53,7 @@ docs/Model/DateRangeStatus.md
 docs/Model/DgaFeatures.md
 docs/Model/DgaScore.md
 docs/Model/DnsBulkRequest.md
+docs/Model/DnsEntryV22.md
 docs/Model/DnsRecord.md
 docs/Model/DnsResponse.md
 docs/Model/DomainAvailabilityItem.md
@@ -65,6 +68,7 @@ docs/Model/GeoCompany.md
 docs/Model/GeoNetwork.md
 docs/Model/GeolocationResponse.md
 docs/Model/HistoricalDnsResponse.md
+docs/Model/HistoricalDnsResponseV22.md
 docs/Model/InetNum.md
 docs/Model/IpLocation.md
 docs/Model/IpReputationResponse.md
@@ -85,6 +89,8 @@ docs/Model/ReputationSignal.md
 docs/Model/ReputationSignals.md
 docs/Model/ResellerContact.md
 docs/Model/ReverseDnsResponse.md
+docs/Model/ReverseDnsResponseV22.md
+docs/Model/ReverseDnsResponseV23.md
 docs/Model/ReverseWhoisResponse.md
 docs/Model/RiskCategory.md
 docs/Model/Route.md
@@ -110,6 +116,8 @@ docs/Model/SubdomainsResponse.md
 docs/Model/ThreatFeedStatus.md
 docs/Model/ThreatSource.md
 docs/Model/TrustSignals.md
+docs/Model/TyposquatSubdomain.md
+docs/Model/TyposquatSubdomainsResponse.md
 docs/Model/TyposquattingDomain.md
 docs/Model/TyposquattingResponse.md
 docs/Model/UpdateFrequencies.md
@@ -131,6 +139,7 @@ lib/Api/DatabasesIPGeolocationApi.php
 lib/Api/DatabasesIPSecurityApi.php
 lib/Api/DatabasesIPWHOISApi.php
 lib/Api/DatabasesNewlyRegisteredApi.php
+lib/Api/DatabasesStreamingApi.php
 lib/Api/DatabasesSubdomainsApi.php
 lib/Api/DatabasesThreatFeedApi.php
 lib/Api/DatabasesWHOISApi.php
@@ -157,6 +166,7 @@ lib/Model/BulkDnsResponse.php
 lib/Model/BulkDomainAvailabilityRequest.php
 lib/Model/BulkDomainAvailabilityResponse.php
 lib/Model/BulkGeolocationRequest.php
+lib/Model/BulkIpReputationV2Request.php
 lib/Model/BulkWhoisItem.php
 lib/Model/BulkWhoisRequest.php
 lib/Model/BulkWhoisResponse.php
@@ -170,6 +180,7 @@ lib/Model/DateRangeStatus.php
 lib/Model/DgaFeatures.php
 lib/Model/DgaScore.php
 lib/Model/DnsBulkRequest.php
+lib/Model/DnsEntryV22.php
 lib/Model/DnsRecord.php
 lib/Model/DnsResponse.php
 lib/Model/DomainAvailabilityItem.php
@@ -184,6 +195,7 @@ lib/Model/GeoCompany.php
 lib/Model/GeoNetwork.php
 lib/Model/GeolocationResponse.php
 lib/Model/HistoricalDnsResponse.php
+lib/Model/HistoricalDnsResponseV22.php
 lib/Model/InetNum.php
 lib/Model/IpLocation.php
 lib/Model/IpReputationResponse.php
@@ -205,6 +217,8 @@ lib/Model/ReputationSignal.php
 lib/Model/ReputationSignals.php
 lib/Model/ResellerContact.php
 lib/Model/ReverseDnsResponse.php
+lib/Model/ReverseDnsResponseV22.php
+lib/Model/ReverseDnsResponseV23.php
 lib/Model/ReverseWhoisResponse.php
 lib/Model/RiskCategory.php
 lib/Model/Route.php
@@ -230,6 +244,8 @@ lib/Model/SubdomainsResponse.php
 lib/Model/ThreatFeedStatus.php
 lib/Model/ThreatSource.php
 lib/Model/TrustSignals.php
+lib/Model/TyposquatSubdomain.php
+lib/Model/TyposquatSubdomainsResponse.php
 lib/Model/TyposquattingDomain.php
 lib/Model/TyposquattingResponse.php
 lib/Model/UpdateFrequencies.php
@@ -252,6 +268,7 @@ test/Api/DatabasesIPGeolocationApiTest.php
 test/Api/DatabasesIPSecurityApiTest.php
 test/Api/DatabasesIPWHOISApiTest.php
 test/Api/DatabasesNewlyRegisteredApiTest.php
+test/Api/DatabasesStreamingApiTest.php
 test/Api/DatabasesSubdomainsApiTest.php
 test/Api/DatabasesThreatFeedApiTest.php
 test/Api/DatabasesWHOISApiTest.php
@@ -275,6 +292,7 @@ test/Model/BulkDnsResponseTest.php
 test/Model/BulkDomainAvailabilityRequestTest.php
 test/Model/BulkDomainAvailabilityResponseTest.php
 test/Model/BulkGeolocationRequestTest.php
+test/Model/BulkIpReputationV2RequestTest.php
 test/Model/BulkWhoisItemTest.php
 test/Model/BulkWhoisRequestTest.php
 test/Model/BulkWhoisResponseTest.php
@@ -288,6 +306,7 @@ test/Model/DateRangeStatusTest.php
 test/Model/DgaFeaturesTest.php
 test/Model/DgaScoreTest.php
 test/Model/DnsBulkRequestTest.php
+test/Model/DnsEntryV22Test.php
 test/Model/DnsRecordTest.php
 test/Model/DnsResponseTest.php
 test/Model/DomainAvailabilityItemTest.php
@@ -302,6 +321,7 @@ test/Model/GeoCompanyTest.php
 test/Model/GeoNetworkTest.php
 test/Model/GeolocationResponseTest.php
 test/Model/HistoricalDnsResponseTest.php
+test/Model/HistoricalDnsResponseV22Test.php
 test/Model/InetNumTest.php
 test/Model/IpLocationTest.php
 test/Model/IpReputationResponseTest.php
@@ -322,6 +342,8 @@ test/Model/ReputationSignalTest.php
 test/Model/ReputationSignalsTest.php
 test/Model/ResellerContactTest.php
 test/Model/ReverseDnsResponseTest.php
+test/Model/ReverseDnsResponseV22Test.php
+test/Model/ReverseDnsResponseV23Test.php
 test/Model/ReverseWhoisResponseTest.php
 test/Model/RiskCategoryTest.php
 test/Model/RouteTest.php
@@ -347,6 +369,8 @@ test/Model/SubdomainsResponseTest.php
 test/Model/ThreatFeedStatusTest.php
 test/Model/ThreatSourceTest.php
 test/Model/TrustSignalsTest.php
+test/Model/TyposquatSubdomainTest.php
+test/Model/TyposquatSubdomainsResponseTest.php
 test/Model/TyposquattingDomainTest.php
 test/Model/TyposquattingResponseTest.php
 test/Model/UpdateFrequenciesTest.php

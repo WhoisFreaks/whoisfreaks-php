@@ -7,7 +7,7 @@ All URIs are relative to https://api.whoisfreaks.com, except if the operation de
 | [**bulkWhois()**](WHOISApi.md#bulkWhois) | **POST** /v2.0/bulkwhois/live | Bulk WHOIS Lookup |
 | [**whoisHistory()**](WHOISApi.md#whoisHistory) | **GET** /v2.0/whois/history | Historical WHOIS records for a domain |
 | [**whoisLive()**](WHOISApi.md#whoisLive) | **GET** /v2.0/whois/live | Live WHOIS Lookup |
-| [**whoisReverse()**](WHOISApi.md#whoisReverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword |
+| [**whoisReverse()**](WHOISApi.md#whoisReverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword, email, owner or company |
 
 
 ## `bulkWhois()`
@@ -205,10 +205,12 @@ try {
 ## `whoisReverse()`
 
 ```php
-whoisReverse($keyword, $page, $format): \WhoisFreaks\Model\ReverseWhoisResponse
+whoisReverse($keyword, $page, $format, $email, $owner, $company, $mode, $exact): \WhoisFreaks\Model\ReverseWhoisResponse
 ```
 
-Reverse WHOIS lookup by keyword
+Reverse WHOIS lookup by keyword, email, owner or company
+
+Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
 
 ### Example
 
@@ -229,12 +231,17 @@ $apiInstance = new WhoisFreaks\Api\WHOISApi(
     new GuzzleHttp\Client(),
     $config
 );
-$keyword = whoisfreaks; // string | Keyword to search across WHOIS records
+$keyword = whoisfreaks; // string | Domain keyword to search for. Matches every domain that contains it unless exact is true.
 $page = 1; // int | Page number
 $format = 'format_example'; // string
+$email = 'email_example'; // string | Email address in the WHOIS record, matched exactly or as a regex.
+$owner = 'owner_example'; // string | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+$company = 'company_example'; // string | Company name in the WHOIS record. Matched as a phrase unless exact is true.
+$mode = 'default'; // string | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
+$exact = false; // bool | Set true to match keyword, owner or company exactly. Defaults to false.
 
 try {
-    $result = $apiInstance->whoisReverse($keyword, $page, $format);
+    $result = $apiInstance->whoisReverse($keyword, $page, $format, $email, $owner, $company, $mode, $exact);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WHOISApi->whoisReverse: ', $e->getMessage(), PHP_EOL;
@@ -245,9 +252,14 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **keyword** | **string**| Keyword to search across WHOIS records | |
+| **keyword** | **string**| Domain keyword to search for. Matches every domain that contains it unless exact is true. | [optional] |
 | **page** | **int**| Page number | [optional] |
 | **format** | **string**|  | [optional] |
+| **email** | **string**| Email address in the WHOIS record, matched exactly or as a regex. | [optional] |
+| **owner** | **string**| Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. | [optional] |
+| **company** | **string**| Company name in the WHOIS record. Matched as a phrase unless exact is true. | [optional] |
+| **mode** | **string**| default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. | [optional] [default to &#39;default&#39;] |
+| **exact** | **bool**| Set true to match keyword, owner or company exactly. Defaults to false. | [optional] [default to false] |
 
 ### Return type
 

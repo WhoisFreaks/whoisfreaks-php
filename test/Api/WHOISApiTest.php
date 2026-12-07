@@ -111,7 +111,7 @@ class WHOISApiTest extends TestCase
     /**
      * Test case for whoisReverse
      *
-     * Reverse WHOIS lookup by keyword.
+     * Reverse WHOIS lookup by keyword, email, owner or company.
      *
      */
     public function testWhoisReverse()

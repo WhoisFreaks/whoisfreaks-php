@@ -44,7 +44,7 @@ $apiInstance = new WhoisFreaks\Api\DatabasesNewlyRegisteredApi(
     $config
 );
 $whois = true; // bool
-$date = 2026-10-01; // \DateTime | yyyy-MM-dd; omit for latest
+$date = new \DateTime('2026-10-01'); // \DateTime | yyyy-MM-dd; omit for latest
 $tlds = com,net; // string
 
 $hostIndex = 0;
@@ -116,7 +116,7 @@ $apiInstance = new WhoisFreaks\Api\DatabasesNewlyRegisteredApi(
     new GuzzleHttp\Client(),
     $config
 );
-$date = 2026-10-01; // \DateTime | yyyy-MM-dd; omit for latest
+$date = new \DateTime('2026-10-01'); // \DateTime | yyyy-MM-dd; omit for latest
 
 $hostIndex = 0;
 $variables = [
@@ -185,7 +185,7 @@ $apiInstance = new WhoisFreaks\Api\DatabasesNewlyRegisteredApi(
     new GuzzleHttp\Client(),
     $config
 );
-$date = 2026-10-01; // \DateTime | yyyy-MM-dd; omit for latest
+$date = new \DateTime('2026-10-01'); // \DateTime | yyyy-MM-dd; omit for latest
 $tlds = com,net; // string
 
 $hostIndex = 0;
@@ -256,7 +256,7 @@ $apiInstance = new WhoisFreaks\Api\DatabasesNewlyRegisteredApi(
     new GuzzleHttp\Client(),
     $config
 );
-$date = 2026-10-01; // \DateTime | yyyy-MM-dd; omit for latest
+$date = new \DateTime('2026-10-01'); // \DateTime | yyyy-MM-dd; omit for latest
 
 $hostIndex = 0;
 $variables = [
@@ -326,7 +326,7 @@ $apiInstance = new WhoisFreaks\Api\DatabasesNewlyRegisteredApi(
     $config
 );
 $whois = true; // bool
-$date = 2026-10-01; // \DateTime | yyyy-MM-dd; omit for latest
+$date = new \DateTime('2026-10-01'); // \DateTime | yyyy-MM-dd; omit for latest
 $tlds = com,net; // string
 
 $hostIndex = 0;
@@ -398,7 +398,7 @@ $apiInstance = new WhoisFreaks\Api\DatabasesNewlyRegisteredApi(
     new GuzzleHttp\Client(),
     $config
 );
-$date = 2026-10-01; // \DateTime | yyyy-MM-dd; omit for latest
+$date = new \DateTime('2026-10-01'); // \DateTime | yyyy-MM-dd; omit for latest
 
 $hostIndex = 0;
 $variables = [
@@ -467,7 +467,7 @@ $apiInstance = new WhoisFreaks\Api\DatabasesNewlyRegisteredApi(
     new GuzzleHttp\Client(),
     $config
 );
-$date = 2026-10-01; // \DateTime | yyyy-MM-dd; omit for latest
+$date = new \DateTime('2026-10-01'); // \DateTime | yyyy-MM-dd; omit for latest
 $tlds = com,net; // string
 
 $hostIndex = 0;

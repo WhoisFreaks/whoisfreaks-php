@@ -85,12 +85,36 @@ class IPReputationApiTest extends TestCase
     }
 
     /**
+     * Test case for bulkIpReputationV2
+     *
+     * Bulk IP Reputation (v2.0).
+     *
+     */
+    public function testBulkIpReputationV2()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for ipReputation
      *
      * IP Reputation Lookup.
      *
      */
     public function testIpReputation()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for ipReputationV2
+     *
+     * IP Reputation Lookup (v2.0).
+     *
+     */
+    public function testIpReputationV2()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

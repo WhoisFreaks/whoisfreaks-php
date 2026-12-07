@@ -40,7 +40,7 @@ $apiInstance = new WhoisFreaks\Api\DatabasesIPGeolocationApi(
     new GuzzleHttp\Client(),
     $config
 );
-$date = 2026-10-01; // \DateTime
+$date = new \DateTime('2026-10-01'); // \DateTime
 
 $hostIndex = 0;
 $variables = [
@@ -175,7 +175,7 @@ $apiInstance = new WhoisFreaks\Api\DatabasesIPGeolocationApi(
     new GuzzleHttp\Client(),
     $config
 );
-$date = 2026-10-01; // \DateTime
+$date = new \DateTime('2026-10-01'); // \DateTime
 
 $hostIndex = 0;
 $variables = [

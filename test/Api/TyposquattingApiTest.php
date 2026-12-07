@@ -73,6 +73,18 @@ class TyposquattingApiTest extends TestCase
     }
 
     /**
+     * Test case for subdomainTyposquatting
+     *
+     * Subdomain Typosquatting Lookup.
+     *
+     */
+    public function testSubdomainTyposquatting()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for typosquatting
      *
      * Typosquatting Lookup.
