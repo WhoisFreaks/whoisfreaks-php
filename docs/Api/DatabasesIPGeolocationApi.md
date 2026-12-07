@@ -88,7 +88,7 @@ dbIpCityStatus(): \WhoisFreaks\Model\SnapshotStatus
 - https://files.whoisfreaks.com 
 IP to City Snapshot Status
 
-IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Example
 
@@ -97,17 +97,11 @@ IP to City Snapshot Status. Returns the file/snapshot described by this operatio
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure API key authorization: ApiKeyAuth
-$config = WhoisFreaks\Configuration::getDefaultConfiguration()->setApiKey('apiKey', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = WhoisFreaks\Configuration::getDefaultConfiguration()->setApiKeyPrefix('apiKey', 'Bearer');
-
 
 $apiInstance = new WhoisFreaks\Api\DatabasesIPGeolocationApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+    new GuzzleHttp\Client()
 );
 
 $hostIndex = 0;
@@ -134,7 +128,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -223,7 +217,7 @@ dbIpCountryStatus(): \WhoisFreaks\Model\SnapshotStatus
 - https://files.whoisfreaks.com 
 IP to Country Snapshot Status
 
-IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Example
 
@@ -232,17 +226,11 @@ IP to Country Snapshot Status. Returns the file/snapshot described by this opera
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure API key authorization: ApiKeyAuth
-$config = WhoisFreaks\Configuration::getDefaultConfiguration()->setApiKey('apiKey', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = WhoisFreaks\Configuration::getDefaultConfiguration()->setApiKeyPrefix('apiKey', 'Bearer');
-
 
 $apiInstance = new WhoisFreaks\Api\DatabasesIPGeolocationApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+    new GuzzleHttp\Client()
 );
 
 $hostIndex = 0;
@@ -269,7 +257,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 

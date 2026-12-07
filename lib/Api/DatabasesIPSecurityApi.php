@@ -795,11 +795,6 @@ class DatabasesIPSecurityApi
             }
         }
 
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('apiKey');
-        if ($apiKey !== null) {
-            $queryParams['apiKey'] = $apiKey;
-        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {

@@ -801,11 +801,6 @@ class DatabasesIPGeolocationApi
             }
         }
 
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('apiKey');
-        if ($apiKey !== null) {
-            $queryParams['apiKey'] = $apiKey;
-        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -1522,11 +1517,6 @@ class DatabasesIPGeolocationApi
             }
         }
 
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('apiKey');
-        if ($apiKey !== null) {
-            $queryParams['apiKey'] = $apiKey;
-        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {

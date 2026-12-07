@@ -88,6 +88,8 @@ downloadThreatFeedMalwareSample(): \SplFileObject
 - https://files.whoisfreaks.com 
 Download a sample of the malware threat feed (CSV)
 
+Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
+
 ### Example
 
 ```php
@@ -95,17 +97,11 @@ Download a sample of the malware threat feed (CSV)
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure API key authorization: ApiKeyAuth
-$config = WhoisFreaks\Configuration::getDefaultConfiguration()->setApiKey('apiKey', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = WhoisFreaks\Configuration::getDefaultConfiguration()->setApiKeyPrefix('apiKey', 'Bearer');
-
 
 $apiInstance = new WhoisFreaks\Api\DatabasesThreatFeedApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+    new GuzzleHttp\Client()
 );
 
 $hostIndex = 0;
@@ -132,7 +128,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -219,6 +215,8 @@ downloadThreatFeedPhishingSample(): \SplFileObject
 - https://files.whoisfreaks.com 
 Download a sample of the phishing threat feed (CSV)
 
+Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
+
 ### Example
 
 ```php
@@ -226,17 +224,11 @@ Download a sample of the phishing threat feed (CSV)
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure API key authorization: ApiKeyAuth
-$config = WhoisFreaks\Configuration::getDefaultConfiguration()->setApiKey('apiKey', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = WhoisFreaks\Configuration::getDefaultConfiguration()->setApiKeyPrefix('apiKey', 'Bearer');
-
 
 $apiInstance = new WhoisFreaks\Api\DatabasesThreatFeedApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+    new GuzzleHttp\Client()
 );
 
 $hostIndex = 0;
@@ -263,7 +255,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -350,6 +342,8 @@ downloadThreatFeedSpamSample(): \SplFileObject
 - https://files.whoisfreaks.com 
 Download a sample of the spam threat feed (CSV)
 
+Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
+
 ### Example
 
 ```php
@@ -357,17 +351,11 @@ Download a sample of the spam threat feed (CSV)
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure API key authorization: ApiKeyAuth
-$config = WhoisFreaks\Configuration::getDefaultConfiguration()->setApiKey('apiKey', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = WhoisFreaks\Configuration::getDefaultConfiguration()->setApiKeyPrefix('apiKey', 'Bearer');
-
 
 $apiInstance = new WhoisFreaks\Api\DatabasesThreatFeedApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+    new GuzzleHttp\Client()
 );
 
 $hostIndex = 0;
@@ -394,7 +382,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
