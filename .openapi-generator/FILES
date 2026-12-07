@@ -45,6 +45,7 @@ docs/Model/BulkWhoisRequest.md
 docs/Model/BulkWhoisResponse.md
 docs/Model/ContactDetail.md
 docs/Model/ContactDetailsResponse.md
+docs/Model/ContactV3.md
 docs/Model/CountryMetadata.md
 docs/Model/Currency.md
 docs/Model/DatabaseFileStatus.md
@@ -61,6 +62,7 @@ docs/Model/DomainAvailabilityResponse.md
 docs/Model/DomainReputationInput.md
 docs/Model/DomainReputationResponse.md
 docs/Model/EligibilityInfo.md
+docs/Model/EligibilityInfoV3.md
 docs/Model/ErrorResponse.md
 docs/Model/EvidenceSummary.md
 docs/Model/GeoAsn.md
@@ -81,6 +83,7 @@ docs/Model/NewlyStatus.md
 docs/Model/PersonalInformation.md
 docs/Model/PivotMatch.md
 docs/Model/RegistrarInformation.md
+docs/Model/RegistrarInformationV3.md
 docs/Model/RegistryData.md
 docs/Model/RelatedIoc.md
 docs/Model/ReputationIndicators.md
@@ -88,10 +91,13 @@ docs/Model/ReputationIntelligence.md
 docs/Model/ReputationSignal.md
 docs/Model/ReputationSignals.md
 docs/Model/ResellerContact.md
+docs/Model/ResellerContactV3.md
 docs/Model/ReverseDnsResponse.md
 docs/Model/ReverseDnsResponseV22.md
 docs/Model/ReverseDnsResponseV23.md
+docs/Model/ReverseWhoisCountResponse.md
 docs/Model/ReverseWhoisResponse.md
+docs/Model/ReverseWhoisV3Response.md
 docs/Model/RiskCategory.md
 docs/Model/Route.md
 docs/Model/SignupFraudDomain.md
@@ -110,6 +116,7 @@ docs/Model/SslCertificatePolicy.md
 docs/Model/SslExtensionsInfo.md
 docs/Model/SslPublicKeyInfo.md
 docs/Model/SslResponse.md
+docs/Model/SslResponseV2.md
 docs/Model/SslUnitInfo.md
 docs/Model/Subdomain.md
 docs/Model/SubdomainsResponse.md
@@ -125,6 +132,7 @@ docs/Model/WhoisHistoricalItem.md
 docs/Model/WhoisHistoricalResponse.md
 docs/Model/WhoisOrganization.md
 docs/Model/WhoisPerson.md
+docs/Model/WhoisRecordV3.md
 docs/Model/WhoisResponse.md
 docs/Model/WhoisRole.md
 git_push.sh
@@ -172,6 +180,7 @@ lib/Model/BulkWhoisRequest.php
 lib/Model/BulkWhoisResponse.php
 lib/Model/ContactDetail.php
 lib/Model/ContactDetailsResponse.php
+lib/Model/ContactV3.php
 lib/Model/CountryMetadata.php
 lib/Model/Currency.php
 lib/Model/DatabaseFileStatus.php
@@ -188,6 +197,7 @@ lib/Model/DomainAvailabilityResponse.php
 lib/Model/DomainReputationInput.php
 lib/Model/DomainReputationResponse.php
 lib/Model/EligibilityInfo.php
+lib/Model/EligibilityInfoV3.php
 lib/Model/ErrorResponse.php
 lib/Model/EvidenceSummary.php
 lib/Model/GeoAsn.php
@@ -209,6 +219,7 @@ lib/Model/NewlyStatus.php
 lib/Model/PersonalInformation.php
 lib/Model/PivotMatch.php
 lib/Model/RegistrarInformation.php
+lib/Model/RegistrarInformationV3.php
 lib/Model/RegistryData.php
 lib/Model/RelatedIoc.php
 lib/Model/ReputationIndicators.php
@@ -216,10 +227,13 @@ lib/Model/ReputationIntelligence.php
 lib/Model/ReputationSignal.php
 lib/Model/ReputationSignals.php
 lib/Model/ResellerContact.php
+lib/Model/ResellerContactV3.php
 lib/Model/ReverseDnsResponse.php
 lib/Model/ReverseDnsResponseV22.php
 lib/Model/ReverseDnsResponseV23.php
+lib/Model/ReverseWhoisCountResponse.php
 lib/Model/ReverseWhoisResponse.php
+lib/Model/ReverseWhoisV3Response.php
 lib/Model/RiskCategory.php
 lib/Model/Route.php
 lib/Model/SignupFraudDomain.php
@@ -238,6 +252,7 @@ lib/Model/SslCertificatePolicy.php
 lib/Model/SslExtensionsInfo.php
 lib/Model/SslPublicKeyInfo.php
 lib/Model/SslResponse.php
+lib/Model/SslResponseV2.php
 lib/Model/SslUnitInfo.php
 lib/Model/Subdomain.php
 lib/Model/SubdomainsResponse.php
@@ -253,6 +268,7 @@ lib/Model/WhoisHistoricalItem.php
 lib/Model/WhoisHistoricalResponse.php
 lib/Model/WhoisOrganization.php
 lib/Model/WhoisPerson.php
+lib/Model/WhoisRecordV3.php
 lib/Model/WhoisResponse.php
 lib/Model/WhoisRole.php
 lib/ObjectSerializer.php
@@ -298,6 +314,7 @@ test/Model/BulkWhoisRequestTest.php
 test/Model/BulkWhoisResponseTest.php
 test/Model/ContactDetailTest.php
 test/Model/ContactDetailsResponseTest.php
+test/Model/ContactV3Test.php
 test/Model/CountryMetadataTest.php
 test/Model/CurrencyTest.php
 test/Model/DatabaseFileStatusTest.php
@@ -314,6 +331,7 @@ test/Model/DomainAvailabilityResponseTest.php
 test/Model/DomainReputationInputTest.php
 test/Model/DomainReputationResponseTest.php
 test/Model/EligibilityInfoTest.php
+test/Model/EligibilityInfoV3Test.php
 test/Model/ErrorResponseTest.php
 test/Model/EvidenceSummaryTest.php
 test/Model/GeoAsnTest.php
@@ -334,6 +352,7 @@ test/Model/NewlyStatusTest.php
 test/Model/PersonalInformationTest.php
 test/Model/PivotMatchTest.php
 test/Model/RegistrarInformationTest.php
+test/Model/RegistrarInformationV3Test.php
 test/Model/RegistryDataTest.php
 test/Model/RelatedIocTest.php
 test/Model/ReputationIndicatorsTest.php
@@ -341,10 +360,13 @@ test/Model/ReputationIntelligenceTest.php
 test/Model/ReputationSignalTest.php
 test/Model/ReputationSignalsTest.php
 test/Model/ResellerContactTest.php
+test/Model/ResellerContactV3Test.php
 test/Model/ReverseDnsResponseTest.php
 test/Model/ReverseDnsResponseV22Test.php
 test/Model/ReverseDnsResponseV23Test.php
+test/Model/ReverseWhoisCountResponseTest.php
 test/Model/ReverseWhoisResponseTest.php
+test/Model/ReverseWhoisV3ResponseTest.php
 test/Model/RiskCategoryTest.php
 test/Model/RouteTest.php
 test/Model/SignupFraudDomainReputationPivotMatchesInnerTest.php
@@ -363,6 +385,7 @@ test/Model/SslCertificateTest.php
 test/Model/SslExtensionsInfoTest.php
 test/Model/SslPublicKeyInfoTest.php
 test/Model/SslResponseTest.php
+test/Model/SslResponseV2Test.php
 test/Model/SslUnitInfoTest.php
 test/Model/SubdomainTest.php
 test/Model/SubdomainsResponseTest.php
@@ -378,5 +401,6 @@ test/Model/WhoisHistoricalItemTest.php
 test/Model/WhoisHistoricalResponseTest.php
 test/Model/WhoisOrganizationTest.php
 test/Model/WhoisPersonTest.php
+test/Model/WhoisRecordV3Test.php
 test/Model/WhoisResponseTest.php
 test/Model/WhoisRoleTest.php

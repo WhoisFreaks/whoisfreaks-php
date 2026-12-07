@@ -119,4 +119,28 @@ class WHOISApiTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test case for whoisReverseCount
+     *
+     * Count reverse WHOIS matches.
+     *
+     */
+    public function testWhoisReverseCount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for whoisReverseV3
+     *
+     * Reverse WHOIS lookup by email (v3.0).
+     *
+     */
+    public function testWhoisReverseV3()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

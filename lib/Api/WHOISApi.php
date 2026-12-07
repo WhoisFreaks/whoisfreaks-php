@@ -84,6 +84,12 @@ class WHOISApi
         'whoisReverse' => [
             'application/json',
         ],
+        'whoisReverseCount' => [
+            'application/json',
+        ],
+        'whoisReverseV3' => [
+            'application/json',
+        ],
     ];
 
     /**
@@ -1571,6 +1577,782 @@ class WHOISApi
             $exact,
             'exact', // param base name
             'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('apiKey');
+        if ($apiKey !== null) {
+            $queryParams['apiKey'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation whoisReverseCount
+     *
+     * Count reverse WHOIS matches
+     *
+     * @param  string|null $keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param  string|null $email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param  string|null $owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to 'default')
+     * @param  bool|null $exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param  string|null $includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to 'registrant')
+     * @param  string|null $format format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverseCount'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WhoisFreaks\Model\ReverseWhoisCountResponse|\WhoisFreaks\Model\ErrorResponse
+     */
+    public function whoisReverseCount($keyword = null, $email = null, $owner = null, $company = null, $mode = 'default', $exact = false, $includes = 'registrant', $format = 'json', string $contentType = self::contentTypes['whoisReverseCount'][0])
+    {
+        list($response) = $this->whoisReverseCountWithHttpInfo($keyword, $email, $owner, $company, $mode, $exact, $includes, $format, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation whoisReverseCountWithHttpInfo
+     *
+     * Count reverse WHOIS matches
+     *
+     * @param  string|null $keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param  string|null $email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param  string|null $owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to 'default')
+     * @param  bool|null $exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param  string|null $includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to 'registrant')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverseCount'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WhoisFreaks\Model\ReverseWhoisCountResponse|\WhoisFreaks\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function whoisReverseCountWithHttpInfo($keyword = null, $email = null, $owner = null, $company = null, $mode = 'default', $exact = false, $includes = 'registrant', $format = 'json', string $contentType = self::contentTypes['whoisReverseCount'][0])
+    {
+        $request = $this->whoisReverseCountRequest($keyword, $email, $owner, $company, $mode, $exact, $includes, $format, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WhoisFreaks\Model\ReverseWhoisCountResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\ReverseWhoisCountResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\ReverseWhoisCountResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WhoisFreaks\Model\ReverseWhoisCountResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\ReverseWhoisCountResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation whoisReverseCountAsync
+     *
+     * Count reverse WHOIS matches
+     *
+     * @param  string|null $keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param  string|null $email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param  string|null $owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to 'default')
+     * @param  bool|null $exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param  string|null $includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to 'registrant')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverseCount'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function whoisReverseCountAsync($keyword = null, $email = null, $owner = null, $company = null, $mode = 'default', $exact = false, $includes = 'registrant', $format = 'json', string $contentType = self::contentTypes['whoisReverseCount'][0])
+    {
+        return $this->whoisReverseCountAsyncWithHttpInfo($keyword, $email, $owner, $company, $mode, $exact, $includes, $format, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation whoisReverseCountAsyncWithHttpInfo
+     *
+     * Count reverse WHOIS matches
+     *
+     * @param  string|null $keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param  string|null $email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param  string|null $owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to 'default')
+     * @param  bool|null $exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param  string|null $includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to 'registrant')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverseCount'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function whoisReverseCountAsyncWithHttpInfo($keyword = null, $email = null, $owner = null, $company = null, $mode = 'default', $exact = false, $includes = 'registrant', $format = 'json', string $contentType = self::contentTypes['whoisReverseCount'][0])
+    {
+        $returnType = '\WhoisFreaks\Model\ReverseWhoisCountResponse';
+        $request = $this->whoisReverseCountRequest($keyword, $email, $owner, $company, $mode, $exact, $includes, $format, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'whoisReverseCount'
+     *
+     * @param  string|null $keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param  string|null $email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param  string|null $owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param  string|null $mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to 'default')
+     * @param  bool|null $exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param  string|null $includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to 'registrant')
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverseCount'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function whoisReverseCountRequest($keyword = null, $email = null, $owner = null, $company = null, $mode = 'default', $exact = false, $includes = 'registrant', $format = 'json', string $contentType = self::contentTypes['whoisReverseCount'][0])
+    {
+
+
+
+
+
+
+
+
+
+
+        $resourcePath = '/v2.0/whois/reverse/count';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $keyword,
+            'keyword', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $email,
+            'email', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $owner,
+            'owner', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $company,
+            'company', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mode,
+            'mode', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $exact,
+            'exact', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $includes,
+            'includes', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $format,
+            'format', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('apiKey');
+        if ($apiKey !== null) {
+            $queryParams['apiKey'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation whoisReverseV3
+     *
+     * Reverse WHOIS lookup by email (v3.0)
+     *
+     * @param  string $email Email address to search for, matched exactly or with * as a wildcard. (required)
+     * @param  string|null $includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to 'registrant')
+     * @param  string|null $pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param  string|null $format format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverseV3'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \WhoisFreaks\Model\ReverseWhoisV3Response|\WhoisFreaks\Model\ErrorResponse
+     */
+    public function whoisReverseV3($email, $includes = 'registrant', $pageToken = null, $format = 'json', string $contentType = self::contentTypes['whoisReverseV3'][0])
+    {
+        list($response) = $this->whoisReverseV3WithHttpInfo($email, $includes, $pageToken, $format, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation whoisReverseV3WithHttpInfo
+     *
+     * Reverse WHOIS lookup by email (v3.0)
+     *
+     * @param  string $email Email address to search for, matched exactly or with * as a wildcard. (required)
+     * @param  string|null $includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to 'registrant')
+     * @param  string|null $pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverseV3'] to see the possible values for this operation
+     *
+     * @throws \WhoisFreaks\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \WhoisFreaks\Model\ReverseWhoisV3Response|\WhoisFreaks\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function whoisReverseV3WithHttpInfo($email, $includes = 'registrant', $pageToken = null, $format = 'json', string $contentType = self::contentTypes['whoisReverseV3'][0])
+    {
+        $request = $this->whoisReverseV3Request($email, $includes, $pageToken, $format, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\WhoisFreaks\Model\ReverseWhoisV3Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\WhoisFreaks\Model\ReverseWhoisV3Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\WhoisFreaks\Model\ReverseWhoisV3Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\WhoisFreaks\Model\ReverseWhoisV3Response';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\WhoisFreaks\Model\ReverseWhoisV3Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation whoisReverseV3Async
+     *
+     * Reverse WHOIS lookup by email (v3.0)
+     *
+     * @param  string $email Email address to search for, matched exactly or with * as a wildcard. (required)
+     * @param  string|null $includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to 'registrant')
+     * @param  string|null $pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverseV3'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function whoisReverseV3Async($email, $includes = 'registrant', $pageToken = null, $format = 'json', string $contentType = self::contentTypes['whoisReverseV3'][0])
+    {
+        return $this->whoisReverseV3AsyncWithHttpInfo($email, $includes, $pageToken, $format, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation whoisReverseV3AsyncWithHttpInfo
+     *
+     * Reverse WHOIS lookup by email (v3.0)
+     *
+     * @param  string $email Email address to search for, matched exactly or with * as a wildcard. (required)
+     * @param  string|null $includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to 'registrant')
+     * @param  string|null $pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverseV3'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function whoisReverseV3AsyncWithHttpInfo($email, $includes = 'registrant', $pageToken = null, $format = 'json', string $contentType = self::contentTypes['whoisReverseV3'][0])
+    {
+        $returnType = '\WhoisFreaks\Model\ReverseWhoisV3Response';
+        $request = $this->whoisReverseV3Request($email, $includes, $pageToken, $format, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'whoisReverseV3'
+     *
+     * @param  string $email Email address to search for, matched exactly or with * as a wildcard. (required)
+     * @param  string|null $includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to 'registrant')
+     * @param  string|null $pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param  string|null $format (optional, default to 'json')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['whoisReverseV3'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function whoisReverseV3Request($email, $includes = 'registrant', $pageToken = null, $format = 'json', string $contentType = self::contentTypes['whoisReverseV3'][0])
+    {
+
+        // verify the required parameter 'email' is set
+        if ($email === null || (is_array($email) && count($email) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $email when calling whoisReverseV3'
+            );
+        }
+
+
+
+
+
+        $resourcePath = '/v3.0/whois/reverse';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $email,
+            'email', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $includes,
+            'includes', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $pageToken,
+            'pageToken', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $format,
+            'format', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required

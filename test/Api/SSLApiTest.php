@@ -83,4 +83,16 @@ class SSLApiTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test case for sslLookupV2
+     *
+     * SSL certificate lookup (v2.0).
+     *
+     */
+    public function testSslLookupV2()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }
