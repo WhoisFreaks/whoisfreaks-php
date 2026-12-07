@@ -6,6 +6,7 @@ README.md
 composer.json
 docs/Api/ASNWHOISApi.md
 docs/Api/AccountApi.md
+docs/Api/ContactDetailsApi.md
 docs/Api/DNSApi.md
 docs/Api/DatabasesASNWHOISApi.md
 docs/Api/DatabasesDNSApi.md
@@ -23,6 +24,7 @@ docs/Api/GeolocationApi.md
 docs/Api/IPReputationApi.md
 docs/Api/IPWHOISApi.md
 docs/Api/SSLApi.md
+docs/Api/SignupFraudDetectionApi.md
 docs/Api/SubdomainsApi.md
 docs/Api/TyposquattingApi.md
 docs/Api/WHOISApi.md
@@ -39,6 +41,8 @@ docs/Model/BulkGeolocationRequest.md
 docs/Model/BulkWhoisItem.md
 docs/Model/BulkWhoisRequest.md
 docs/Model/BulkWhoisResponse.md
+docs/Model/ContactDetail.md
+docs/Model/ContactDetailsResponse.md
 docs/Model/CountryMetadata.md
 docs/Model/Currency.md
 docs/Model/DatabaseFileStatus.md
@@ -84,6 +88,14 @@ docs/Model/ReverseDnsResponse.md
 docs/Model/ReverseWhoisResponse.md
 docs/Model/RiskCategory.md
 docs/Model/Route.md
+docs/Model/SignupFraudDomain.md
+docs/Model/SignupFraudDomainReputation.md
+docs/Model/SignupFraudDomainReputationPivotMatchesInner.md
+docs/Model/SignupFraudEmail.md
+docs/Model/SignupFraudIp.md
+docs/Model/SignupFraudReason.md
+docs/Model/SignupFraudRequest.md
+docs/Model/SignupFraudResponse.md
 docs/Model/SnapshotStatus.md
 docs/Model/SslAlternateNames.md
 docs/Model/SslAuthorityInfo.md
@@ -110,6 +122,7 @@ docs/Model/WhoisRole.md
 git_push.sh
 lib/Api/ASNWHOISApi.php
 lib/Api/AccountApi.php
+lib/Api/ContactDetailsApi.php
 lib/Api/DNSApi.php
 lib/Api/DatabasesASNWHOISApi.php
 lib/Api/DatabasesDNSApi.php
@@ -127,6 +140,7 @@ lib/Api/GeolocationApi.php
 lib/Api/IPReputationApi.php
 lib/Api/IPWHOISApi.php
 lib/Api/SSLApi.php
+lib/Api/SignupFraudDetectionApi.php
 lib/Api/SubdomainsApi.php
 lib/Api/TyposquattingApi.php
 lib/Api/WHOISApi.php
@@ -146,6 +160,8 @@ lib/Model/BulkGeolocationRequest.php
 lib/Model/BulkWhoisItem.php
 lib/Model/BulkWhoisRequest.php
 lib/Model/BulkWhoisResponse.php
+lib/Model/ContactDetail.php
+lib/Model/ContactDetailsResponse.php
 lib/Model/CountryMetadata.php
 lib/Model/Currency.php
 lib/Model/DatabaseFileStatus.php
@@ -192,6 +208,14 @@ lib/Model/ReverseDnsResponse.php
 lib/Model/ReverseWhoisResponse.php
 lib/Model/RiskCategory.php
 lib/Model/Route.php
+lib/Model/SignupFraudDomain.php
+lib/Model/SignupFraudDomainReputation.php
+lib/Model/SignupFraudDomainReputationPivotMatchesInner.php
+lib/Model/SignupFraudEmail.php
+lib/Model/SignupFraudIp.php
+lib/Model/SignupFraudReason.php
+lib/Model/SignupFraudRequest.php
+lib/Model/SignupFraudResponse.php
 lib/Model/SnapshotStatus.php
 lib/Model/SslAlternateNames.php
 lib/Model/SslAuthorityInfo.php
@@ -219,6 +243,7 @@ lib/ObjectSerializer.php
 phpunit.xml.dist
 test/Api/ASNWHOISApiTest.php
 test/Api/AccountApiTest.php
+test/Api/ContactDetailsApiTest.php
 test/Api/DNSApiTest.php
 test/Api/DatabasesASNWHOISApiTest.php
 test/Api/DatabasesDNSApiTest.php
@@ -236,6 +261,7 @@ test/Api/GeolocationApiTest.php
 test/Api/IPReputationApiTest.php
 test/Api/IPWHOISApiTest.php
 test/Api/SSLApiTest.php
+test/Api/SignupFraudDetectionApiTest.php
 test/Api/SubdomainsApiTest.php
 test/Api/TyposquattingApiTest.php
 test/Api/WHOISApiTest.php
@@ -252,6 +278,8 @@ test/Model/BulkGeolocationRequestTest.php
 test/Model/BulkWhoisItemTest.php
 test/Model/BulkWhoisRequestTest.php
 test/Model/BulkWhoisResponseTest.php
+test/Model/ContactDetailTest.php
+test/Model/ContactDetailsResponseTest.php
 test/Model/CountryMetadataTest.php
 test/Model/CurrencyTest.php
 test/Model/DatabaseFileStatusTest.php
@@ -297,6 +325,14 @@ test/Model/ReverseDnsResponseTest.php
 test/Model/ReverseWhoisResponseTest.php
 test/Model/RiskCategoryTest.php
 test/Model/RouteTest.php
+test/Model/SignupFraudDomainReputationPivotMatchesInnerTest.php
+test/Model/SignupFraudDomainReputationTest.php
+test/Model/SignupFraudDomainTest.php
+test/Model/SignupFraudEmailTest.php
+test/Model/SignupFraudIpTest.php
+test/Model/SignupFraudReasonTest.php
+test/Model/SignupFraudRequestTest.php
+test/Model/SignupFraudResponseTest.php
 test/Model/SnapshotStatusTest.php
 test/Model/SslAlternateNamesTest.php
 test/Model/SslAuthorityInfoTest.php
